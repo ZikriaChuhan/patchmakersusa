@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { IoMail } from "react-icons/io5";
 import { FaPhone } from "react-icons/fa6";
+import { usePathname } from "next/navigation";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 
@@ -15,6 +16,22 @@ export default function Header() {
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const toggleDropdown = (key) =>
     setOpenDropdown(openDropdown === key ? null : key);
+
+
+  const getLinkClass = (href, pathname) => {
+  const isActive = pathname === href;
+  const isHome = pathname === "/";
+
+  const base = "block px-4 py-3 duration-200 whitespace-nowrap hover:text-[#fcb200]";
+
+  if (isActive) {
+    return `${base} text-[#fcb200]`;
+  } else {
+    return `${base} ${isHome ? 'text-white' : 'text-black'}`;
+  }
+};
+
+ const pathname = usePathname();
 
   return (
     <header>
@@ -61,7 +78,7 @@ export default function Header() {
           menuOpen ? 'block' : 'hidden'
         } absolute top-full left-0 w-full border-t xl:border-0 xl:static xl:w-auto xl:flex xl:items-center xl:gap-6 bg-white xl:bg-transparent xl:text-white z-40`}
       >
-        <Link href="/" className="block px-4 py-3 duration-200 hover:text-[#fcb200]">
+        <Link href="/" className={getLinkClass("/", pathname)}>
           Home
         </Link>
 
@@ -105,7 +122,7 @@ export default function Header() {
               className="flex justify-between items-center md:gap-2"
               onClick={() => toggleDropdown(item.key)}
             >
-              <Link href={item.href} className="hover:text-[#fcb200] duration-200 whitespace-nowrap">
+              <Link href={item.href} className={getLinkClass(item.href, pathname)}>
                 {item.label}
               </Link>
               <IoMdArrowDropdown className="text-lg " />
@@ -121,7 +138,9 @@ export default function Header() {
                 <Link
                   key={i}
                   href={subItem.href}
-                  className="block px-4 py-2 text-sm hover:bg-gray-100 duration-200 hover:text-[#fcb200]"
+                   className={`block px-4 py-2 text-sm hover:bg-gray-100 duration-200 ${
+                  pathname === subItem.href ? "text-[#fcb200]" : "text-black hover:text-[#fcb200]"
+                }`}
                 >
                   {subItem.label}
                 </Link>
@@ -134,7 +153,9 @@ export default function Header() {
                 <Link
                   key={i}
                   href={subItem.href}
-                  className="block px-4 py-2 text-sm rounded-md duration-200 hover:bg-gray-100 hover:text-[#fcb200]"
+                  className={`block px-4 py-2 text-sm rounded-md duration-200 hover:bg-gray-100 ${
+                  pathname === subItem.href ? "text-[#fcb200]" : "text-black hover:text-[#fcb200]"
+                }`}
                 >
                   {subItem.label}
                 </Link>
@@ -144,16 +165,16 @@ export default function Header() {
         ))}
 
         {/* Remaining static links */}
-        <Link href="/about-us" className="block px-4 py-3 duration-200 hover:text-[#fcb200]  whitespace-nowrap">
+        <Link href="/about-us" className={getLinkClass("/about-us", pathname)}>
           About Us
         </Link>
-        <Link href="/pricing" className="block px-4 py-3 duration-200 hover:text-[#fcb200]">
+        <Link href="/pricing" className={getLinkClass("/pricing", pathname)}>
           Pricing
         </Link>
-        <Link href="/blog" className="block px-4 py-3 duration-200 hover:text-[#fcb200]">
+        <Link href="/blog" className={getLinkClass("/blog", pathname)}>
           Blog
         </Link>
-        <Link href="/contact-us" className="block px-4 py-3 duration-200 hover:text-[#fcb200]  whitespace-nowrap">
+        <Link href="/contact-us" className={getLinkClass("/contact-us", pathname)}>
           Contact Us
         </Link>
       </nav>
