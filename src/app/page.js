@@ -10,7 +10,6 @@ import Testimonials from "./components/testimonials";
 export default function Home() {
   return (
     <>
-      {/* <Header /> */}
 
       {/* Start: Heor Section  */}
       <section className=" relative w-full overflow-hidden -mt-36 pt-36 bg-black  text-white">
@@ -514,7 +513,6 @@ export default function Home() {
       </section>
       {/* End: USA Unique */}
 
-      {/* <Footer /> */}
     </>
   );
 }
