@@ -1,3 +1,5 @@
+import ContactForm from "./contact-form";
+
 export default function ServiceForm() {
   return (
     <section className="bg-[#fcb200] p-12">
@@ -26,43 +28,7 @@ export default function ServiceForm() {
         </p>
 
         <div className="mt-8 w-full max-w-3xl">
-          <form className="flex flex-col gap-4">
-            <div className="flex flex-col md:flex-row gap-4">
-              <input
-                type="text"
-                placeholder="First Name"
-                className="flex-1 p-2 rounded bg-white border border-[#1f4f97] focus:outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Last Name"
-                className="flex-1 p-2 rounded bg-white border border-[#1f4f97] focus:outline-none"
-              />
-            </div>
-            <div className="flex flex-col md:flex-row gap-4">
-              <input
-                type="email"
-                placeholder="Email"
-                className="flex-1 p-2 rounded bg-white border border-[#1f4f97] focus:outline-none"
-              />
-              <input
-                type="tel"
-                placeholder="Phone"
-                className="flex-1 p-2 rounded bg-white border border-[#1f4f97] focus:outline-none"
-              />
-            </div>
-            <textarea
-              placeholder="Message"
-              className="p-2 rounded min-h-[120px] bg-white border border-[#1f4f97] focus:outline-none"
-            ></textarea>
-
-            <button
-              type="submit"
-              className="px-8 py-2 rounded-md duration-200 bg-[#1f4f97] text-[#fcb200] hover:text-black hover:bg-white border hover:border"
-            >
-              Get Quote Now
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </div>
     </section>
