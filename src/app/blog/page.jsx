@@ -7,7 +7,7 @@ export const revalidate = 3600; // Static page revalidates after 1 hour
 //  API call from route.js (runs on server during build or revalidation)
 async function getBlogPosts(page = 1) {
   const res = await fetch(
-    `${process.env.BLOG_API_URL}/api/blog?page=${page}`,
+    `${process.env.NEXT_PUBLIC_BLOG_API_URL}/api/blog?page=${page}`,
     { next: { revalidate: 3600 } }
   );
 
