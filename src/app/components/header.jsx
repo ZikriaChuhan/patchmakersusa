@@ -42,7 +42,7 @@ export default function Header() {
   const navItems = [
     {
       label: "Services",
-      href: "/services",
+      href: "#",
       key: "services",
       submenu: [
         { label: "Custom Embroidery", href: "/services/embroidery" },
@@ -75,14 +75,14 @@ export default function Header() {
       <section className="bg-[#1f4f97] text-white py-2 hidden lg:block">
         <div className="container flex justify-between gap-1.5">
           <a
-            href="tel:(888) 710-7455"
+            href="tel:(888) 710-7455" target="_blank"
             className="flex justify-center items-center gap-2 hover:text-[#fcb200]"
           >
             <FaPhone />
             (888) 710-7455
           </a>
           <a
-            href="mailto:info@patchmakersusa.com"
+            href="mailto:info@patchmakersusa.com" target="_blank"
             className="flex justify-center items-center gap-2 hover:text-[#fcb200]"
           >
             <IoMail />

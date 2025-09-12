@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import PageTitle from "../components/page-title";
+import ServiceForm from "../components/service-form";
 
 export default function Pricing() {
   const [height, setHeight] = useState("");
@@ -316,13 +317,15 @@ export default function Pricing() {
           <h2 className="text-4xl text-center">Thread Color chart</h2>
           <Image
             src="/assets/images/pricing/thread.webp"
-            width={1600}
-            height={1600}
+            width={1000}
+            height={1000}
             alt="Thread Color chart"
             className="mx-auto"
           />
         </div>
       </section>
+
+      <ServiceForm />
     </>
   );
 }

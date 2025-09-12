@@ -9,7 +9,7 @@ import {
   FaYoutube,
 } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
-import { FaPhone, FaLocationDot, } from "react-icons/fa6";
+import { FaPhone, FaLocationDot } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -76,22 +76,22 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/patch-style" className="hover:text-gray-300">
                 Patch Style
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/about-us" className="hover:text-gray-300">
                 About Us
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/contact-us" className="hover:text-gray-300">
                 Contact Us
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/portfolio" className="hover:text-gray-300">
                 Portfolio
               </Link>
             </li>
@@ -187,13 +187,13 @@ export default function Footer() {
         {/* Contact Us */}
         <div className="flex flex-col ">
           <h3 className="text-lg font-semibold mb-4">Contact Us</h3>
-          <a href="tel:+(888)710-7455" className="mb-2 flex items-center gap-2">
+          <a href="tel:+(888)710-7455" target="_blank" className="mb-2 flex items-center gap-2">
             <FaPhone /> (888) 710-7455
           </a>
-          <a href="mailto:info@patchmakersusa.com" className="mb-2 flex items-center gap-2">
+          <a href="mailto:info@patchmakersusa.com" target="_blank" className="mb-2 flex items-center gap-2">
             <IoMail /> info@patchmakersusa.com
           </a>
-          <a href="https://g.co/kgs/gFNWdrc" className="mb-2 flex items-center gap-2">
+          <a href="https://g.co/kgs/gFNWdrc" target="_blank" className="mb-2 flex items-center gap-2">
             <FaLocationDot /> 336 W Burleigh Blvd, Tavares, FL 32778, United
             States
           </a>
