@@ -64,8 +64,7 @@ export default function Header() {
       href: "/portfolio",
       key: "portfolio",
       submenu: [
-        { label: "Military", href: "/portfolio/military" },
-        { label: "Corporate", href: "/portfolio/corporate" },
+        { label: "Reviews", href: "/reviews" },
       ],
     },
   ];

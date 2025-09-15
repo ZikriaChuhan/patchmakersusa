@@ -2,9 +2,8 @@ import PageTitle from '../components/page-title';
 import BlogWrapper from './components/blog-wrapper';
 import Pagination from './components/pagination';
 
-export const revalidate = 3600; // Static page revalidates after 1 hour
-
-//  API call from route.js (runs on server during build or revalidation)
+export const revalidate = 3600;  
+ 
 async function getBlogPosts(page = 1) {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_BLOG_API_URL}/api/blog?page=${page}`,

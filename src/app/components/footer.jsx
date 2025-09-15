@@ -96,12 +96,12 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/privacy-policy" className="hover:text-gray-300">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-gray-300">
+              <Link href="/terms-conditions" className="hover:text-gray-300">
                 Terms and Conditions
               </Link>
             </li>

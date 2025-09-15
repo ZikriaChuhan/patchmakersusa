@@ -279,7 +279,7 @@ export default function Home() {
                 Get A Quote
               </Link>
               <Link
-                href={"/contact"}
+                href={"/contact-us"}
                 className="px-8 py-2 rounded-md duration-200 bg-[#1f4f97] text-[#fcb200] hover:text-black hover:bg-white border hover:border"
               >
                 Let’s Talk
