@@ -4,11 +4,11 @@
   color: black !important;
   font-size: 30px;
 }
-.slick-dots li {
-  width: 55px !important;
+.my-dot-width li {
+  width: 56px !important;
   height: unset !important;
 }
-.slick-dots {
+.my-dot-width {
   position: unset !important;
   display: flex;
   align-items: center;

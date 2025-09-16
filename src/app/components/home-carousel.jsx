@@ -21,7 +21,7 @@ export default function HomeCarousel() {
       </a>
     ),
     dots: true,
-    dotsClass: "slick-dots slick-thumb",
+    dotsClass: "slick-dots slick-thumb my-dot-width",
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -29,6 +29,14 @@ export default function HomeCarousel() {
     arrows: false,
     autoplay: true,
     autoplaySpeed: 1800,
+    responsive: [
+      {
+        breakpoint: 1200,
+        settings: {
+          dots: false,
+        },
+      },
+    ],
   });
 
   // Outer slider config
@@ -42,7 +50,7 @@ export default function HomeCarousel() {
     autoplaySpeed: 4000,
   };
 
-  //  Patch data 
+  //  Patch data
   const patchSlides = [
     {
       imageNumbers: [1, 2, 3, 4, 5],
@@ -75,47 +83,50 @@ export default function HomeCarousel() {
       <div className="container flex justify-center py-10">
         <div className="w-3/4">
           <Slider {...outerSliderSettings}>
-          {patchSlides.map((patch, index) => (
-            <div key={index}>
-              <div className="bg-[#cadfff] bg-[url('/assets/images/carousel-bg.webp')] bg-cover bg-top-right bg-no-repeat rounded-xl p-6 md:p-10 flex flex-col md:flex-row gap-8 items-center">
-                {/* Left: Image Slider */}
-                <div className="w-full md:w-1/2">
-                  <Slider {...InnerSliderSettings()}>
-                    {patch.imageNumbers.map((num) => (
-                      <div key={num}>
-                        <div className="flex justify-center items-center">
-                          <Image
-                            src={`/assets/images/home/carousel-${num}.webp`}
-                            alt={`Patch Style ${num}`}
-                            width={330}
-                            height={225}
-                            className="text-center"
-                          />
+            {patchSlides.map((patch, index) => (
+              <div key={index}>
+                <div className="bg-[#cadfff] bg-[url('/assets/images/carousel-bg.webp')] bg-cover bg-top-right bg-no-repeat rounded-xl p-6 md:p-10 flex flex-col md:flex-row gap-8 items-center">
+                  {/* Left: Image Slider */}
+                  <div className="w-full md:w-1/2">
+                    <Slider {...InnerSliderSettings()}>
+                      {patch.imageNumbers.map((num) => (
+                        <div key={num}>
+                          <div className="flex justify-center items-center">
+                            <Image
+                              src={`/assets/images/home/carousel-${num}.webp`}
+                              alt={`Patch Style ${num}`}
+                              width={330}
+                              height={225}
+                              className="text-center"
+                            />
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </Slider>
-                </div>
+                      ))}
+                    </Slider>
+                  </div>
 
-                {/* Right: Text Content */}
-                <div className="w-full md:w-1/2 text-[#1f4f97] space-y-2">
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                    {patch.title}
-                  </h3>
-                  <p className="text-sm md:text-base leading-relaxed text-black">
-                    {patch.description}
-                  </p>
-                  <h4 className=" text-[18px] leading-relaxed ">
-                    {patch.price}
-                  </h4>
-                  <Link href={patch.url} className="px-8 py-2 rounded-md bg-[#fcb200] duration-200 text-black hover:text-[#fcb200] hover:bg-[#1f4f97]">
-                    See More Patches
-                  </Link>
+                  {/* Right: Text Content */}
+                  <div className="w-full md:w-1/2 text-[#1f4f97] text-center md:text-left  space-y-2">
+                    <h3 className="text-2xl md:text-3xl font-bold mb-4">
+                      {patch.title}
+                    </h3>
+                    <p className="text-sm md:text-base leading-relaxed text-black">
+                      {patch.description}
+                    </p>
+                    <h4 className=" text-[18px] leading-relaxed ">
+                      {patch.price}
+                    </h4>
+                    <Link
+                      href={patch.url}
+                      className="px-8 py-2 rounded-md bg-[#fcb200] duration-200 text-black hover:text-[#fcb200] hover:bg-[#1f4f97]"
+                    >
+                      See More Patches
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </Slider>
+            ))}
+          </Slider>
         </div>
       </div>
     </section>

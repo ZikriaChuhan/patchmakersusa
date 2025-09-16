@@ -2,6 +2,7 @@ import { IoMail } from "react-icons/io5";
 import { FaPhone, FaLocationDot } from "react-icons/fa6";
 import PageTitle from "../components/page-title";
 import ContactForm from "../components/contact-form";
+import PopUpForm from "../components/popup-form";
 
 export default function ContactUs() {
 
@@ -70,6 +71,8 @@ export default function ContactUs() {
         </div>
       </section>
       {/* End: Contact Form */}
+
+
     </>
   );
 }

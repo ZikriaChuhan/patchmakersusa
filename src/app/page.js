@@ -1,11 +1,10 @@
+import Link from "next/link";
 import Image from "next/image";
-import Header from "./components/header";
 import { FaStar } from "react-icons/fa";
 import HomeCarousel from "./components/home-carousel";
-import Link from "next/link";
 import FaqAccordion from "./components/faq-accordion";
-import Footer from "./components/footer";
 import Testimonials from "./components/testimonials";
+import PopUpForm from "./components/popup-form";
 
 export default function Home() {
   return (
@@ -48,7 +47,7 @@ export default function Home() {
             ))}
             <p className="ml-3 text-white text-sm">1000+ reviews on</p>
           </div>
-          <div className=" flex items-center gap-4">
+          <div className=" flex items-center gap-4 mb-4">
             <Image
               src="/assets/images/google-reviews.webp"
               alt="google reviews image"
@@ -62,13 +61,13 @@ export default function Home() {
               height={64}
             />
           </div>
-          <button className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-[#fcb200] hover:bg-[#1f4f97]">
-            Free Quote / Fast Order
-          </button>
+          <span className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-[#fcb200] hover:bg-[#1f4f97]">
+            <PopUpForm title="Free Quote / Fast Order" />
+          </span>
         </div>
       </section>
       <section className=" bg-[#1f4f97] text-white">
-        <div className="container py-2.5 flex justify-between">
+        <div className="container py-2.5 flex md:flex-row flex-col flex-wrap gap-3 justify-between">
           <div className=" flex justify-center gap-4 items-center">
             <Image
               src="/assets/images/free-shipping.webp"
@@ -113,8 +112,8 @@ export default function Home() {
 
       {/* Start: Custom Patches with Free Mockup */}
       <section className=" py-12">
-        <div className="container flex flex-col items-center justify-center ">
-          <h2 className="text-4xl">
+        <div className="container text-center flex flex-col items-center justify-center ">
+          <h2 className="text-3xl md:text-4xl ">
             Design Your Own Custom Patches with Free Mockup
           </h2>
 
@@ -125,7 +124,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -134,7 +133,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -143,7 +142,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -152,7 +151,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -161,7 +160,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -170,7 +169,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -179,7 +178,7 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className="hover:scale-[1.1] duration-200 rounded-xl"
+                className="hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
             <Link href={"/"}>
@@ -188,12 +187,12 @@ export default function Home() {
                 width={265}
                 height={265}
                 alt="Mockup Image"
-                className=" hover:scale-[1.1] duration-200 rounded-xl"
+                className=" hover:scale-[1.1] duration-200 rounded-xl md:w-64 w-36"
               />
             </Link>
           </div>
           <Link
-            href={"/"}
+            href={"/custom-patches/"}
             className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-[#fcb200] hover:bg-[#1f4f97]"
           >
             View More
@@ -204,8 +203,8 @@ export default function Home() {
 
       {/* Start: Custom Patch Journey */}
       <section className="bg-gray-50 py-12">
-        <div className="container flex flex-col items-center justify-center ">
-          <h2 className="text-4xl">Start Your Custom Patch Journey! </h2>
+        <div className="container text-center flex flex-col items-center justify-center ">
+          <h2 className="text-3xl md:text-4xl">Start Your Custom Patch Journey! </h2>
           <p className="">Three steps to get your custom patch done</p>
 
           <div className="flex flex-wrap justify-center gap-7 items-stretch py-10">
@@ -250,8 +249,8 @@ export default function Home() {
       {/* Start: FAQ */}
       <section className="bg-[#1f4f97] bg-[url('/assets/images/home/faq-bg.webp')] bg-cover bg-center bg-no-repeat py-12">
         <div className=" container flex justify-center">
-          <div className="w-3/4 bg-white text-center p-10 rounded-xl ">
-            <h2 className="text-4xl ">
+          <div className="md:w-3/4 bg-white text-center p-10 rounded-xl ">
+            <h2 className="text-3xl md:text-4xl">
               Best Place to Buy Custom Patches Online?
             </h2>
             <h3 className="text-xl text-[#1f4f97] mt-5 mb-3">
@@ -272,12 +271,11 @@ export default function Home() {
             <FaqAccordion />
 
             <div className=" flex gap-3 justify-center">
-              <Link
-                href={"/"}
+              <span
                 className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-black hover:bg-white border hover:border"
               >
-                Get A Quote
-              </Link>
+                 <PopUpForm title="Get A Quote" />
+              </span>
               <Link
                 href={"/contact-us"}
                 className="px-8 py-2 rounded-md duration-200 bg-[#1f4f97] text-[#fcb200] hover:text-black hover:bg-white border hover:border"
@@ -292,9 +290,9 @@ export default function Home() {
 
       {/* Start: Quality Assurance */}
       <section className="bg-[#1f4f97] bg-[url('/assets/images/carousel-bg.webp')] bg-cover bg-center bg-no-repeat py-12">
-        <div className=" container">
-          <h3>Quality Assurance</h3>
-          <h2 className="text-4xl">
+        <div className=" container text-center">
+          <h3 className="text-[#1f4f97]">Quality Assurance</h3>
+          <h2 className="text-3xl md:text-4xl">
             From Design to Delivery, We Ensure Quality Patches
           </h2>
           <div className="flex flex-wrap py-10 justify-center gap-8">
@@ -306,7 +304,7 @@ export default function Home() {
               alt="Patch Journey Image"
             />
             <div className="p-6 bg-[#1f4f97] flex flex-col justify-center items-center gap-6 text-white rounded-xl w-full md:max-w-80">
-              <h4 className="text-4xl">Patch Creator You Can Trust</h4>
+              <h4 className="text-3xl md:text-4xl">Patch Creator You Can Trust</h4>
               <p>
                 At Patch Makers USA, quality is our top priority. Even though we
                 produce patches in large quantities, our QA team rigorously
@@ -317,9 +315,9 @@ export default function Home() {
                 Patch Makers USA for custom patches that stand out with
                 exceptional quality and precision.
               </p>
-              <button className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-black hover:bg-white border hover:border">
+              <Link href="/contact-us" className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-black hover:bg-white border hover:border">
                 Contact Us
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -340,7 +338,7 @@ export default function Home() {
             <h5 className=" text-[#1f4f97]">
               High-end fashion labels for Any Occasion
             </h5>
-            <h4 className="text-5xl">
+            <h4 className="text-3xl md:text-5xl">
               Fast custom patches supplier for bulk orders
             </h4>
             <p>
@@ -349,9 +347,9 @@ export default function Home() {
               and lets you express what’s important at events like fundraisers,
               community gatherings or marketing campaigns.
             </p>
-            <button className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-[#fcb200] hover:bg-[#1f4f97]">
-              Get a Free Quote
-            </button>
+            <span className="px-8 py-2 rounded-md duration-200 bg-[#fcb200] text-black hover:text-[#fcb200] hover:bg-[#1f4f97]">
+               <PopUpForm title="Get a Free Quote" />
+            </span>
           </div>
         </div>
       </section>
@@ -359,9 +357,9 @@ export default function Home() {
 
       {/* Start: Big Impact */}
       <section className="bg-[#fcb200] pt-12 pb-44">
-        <div className=" container flex flex-col items-start justify-center ">
-          <h3 className="text-[#1f4f97]">Welcome To Patch Makers USA</h3>
-          <h2 className=" text-4xl">Personalized Custom Patches, Big Impact</h2>
+        <div className=" container text-center md:text-left flex flex-col items-start justify-center ">
+          <h3 className="text-[#1f4f97] mx-auto md:mx-0">Welcome To Patch Makers USA</h3>
+          <h2 className="text-3xl md:text-4xl">Personalized Custom Patches, Big Impact</h2>
         </div>
       </section>
       <section className="container -mt-24 ">
@@ -442,7 +440,7 @@ export default function Home() {
       {/* Start: USA Unique */}
       <section className="bg-gray-50 py-12">
         <div className="container text-center">
-          <h2 className="text-4xl text-center">
+          <h2 className="text-3xl md:text-4xl text-center">
             What Makes Patch Makers USA Unique
           </h2>
           <div className="flex gap-6 flex-wrap justify-center py-10">

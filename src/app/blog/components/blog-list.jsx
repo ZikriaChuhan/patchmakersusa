@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const BlogSkeleton = () => (
-  <div className="p-8 max-w-sm w-full border border-gray-300 rounded-2xl animate-pulse flex flex-col items-center">
+  <div className="p-8 max-w-sm w-full border border-gray-300 rounded-2xl animate-pulse flex flex-col items-start">
     <div className="w-full h-64 bg-gray-300 rounded-xl mb-6"></div>
     <div className="w-4/5 h-5 bg-gray-300 rounded mb-2"></div>
     <div className="w-3/4 h-4 bg-gray-200 rounded mb-1"></div>
