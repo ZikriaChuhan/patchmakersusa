@@ -30,7 +30,7 @@ export async function POST(req) {
 
   if (file && file.size > 0) {
     const allowedTypes = ["application/pdf", "image/png", "image/jpeg"];
-    const maxSize = 5 * 1024 * 1024; // 5MB
+    const maxSize = 5 * 1024 * 1024; 
 
     if (!allowedTypes.includes(file.type)) {
       return new Response(
@@ -103,7 +103,7 @@ export async function POST(req) {
     return new Response(JSON.stringify({ success: true }), { status: 200 });
   } catch (error) {
     console.error("Email send error:", error);
-    return new Response(JSON.stringify({ error: "Failed to send message. Try again." }), {
+    return new Response(JSON.stringify({ error: "Failed to send email" }), {
       status: 500,
     });
   }

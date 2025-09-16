@@ -24,6 +24,8 @@ export default function QuoteForm({ mystyle }) {
     const height = form.height.value.trim();
     const email = form.email.value.trim();
     const phone = form.phone.value.trim();
+    const fileInput = form.file;
+    const file = fileInput.files[0];
 
     if (!width) newErrors.width = "Width is required";
     if (!height) newErrors.height = "Height is required";
@@ -34,6 +36,21 @@ export default function QuoteForm({ mystyle }) {
     }
     if (!email) newErrors.email = "Email is required";
     if (!phone) newErrors.phone = "Phone is required";
+    if (file && file.size > 0) {
+      const allowedTypes = [
+        "application/pdf",
+        "image/png",
+        "image/jpg",
+        "image/jpeg",
+      ];
+      const maxSize = 5 * 1024 * 1024;
+      if (!allowedTypes.includes(file.type)) {
+        newErrors.file = "Only PDF, PNG, JPG, JPEG files are allowed";
+      }
+          if (file.size > maxSize) {
+      newErrors.file = "File too large. Max 5MB allowed.";
+    }
+    }
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -57,11 +74,9 @@ export default function QuoteForm({ mystyle }) {
         router.push("/thankyou");
       } else {
         setStatus("error");
-        setErrors({ backend: data?.error || "Something went wrong" });
       }
     } catch (err) {
       setStatus("error");
-      setErrors({ backend: "Network error or server is down." });
     } finally {
       setLoading(false);
     }
@@ -246,8 +261,17 @@ export default function QuoteForm({ mystyle }) {
               type="file"
               accept=".pdf, .png, .jpg, .jpeg"
               placeholder="Upload File"
-              className="w-full p-2 rounded bg-white border border-[#1f4f97] focus:outline-none"
+              className={`w-full p-2 rounded bg-white border focus:outline-none ${
+                errors.file
+                  ? "border-red-500 focus:ring-red-500"
+                  : "border-[#1f4f97] focus:ring-[#1f4f97]"
+              }`}
             />
+            {errors.file && (
+              <p className="text-sm text-left text-red-500 mt-1">
+                {errors.file}
+              </p>
+            )}
           </div>
         </div>
         <div className="w-full">
@@ -273,8 +297,8 @@ export default function QuoteForm({ mystyle }) {
         {status === "success" && (
           <p className="text-green-600">Message sent successfully!</p>
         )}
-        {status === "error" && errors.backend && (
-          <p className="text-red-600">{errors.backend}</p>
+        {status === "error" && (
+          <p className="text-red-600">Failed to send message. Try again.</p>
         )}
       </form>
       {/* End: Quote Form */}
